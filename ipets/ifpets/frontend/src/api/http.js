@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 // Todas as chamadas à API passam por aqui. O token (se existir) vai no header.
-const http = axios.create({ baseURL: '/api' })
+const http = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' })
 
 http.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
