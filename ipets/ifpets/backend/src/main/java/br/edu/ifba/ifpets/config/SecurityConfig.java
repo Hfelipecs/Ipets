@@ -57,7 +57,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/animais", "/api/adocoes", "/api/suporte").permitAll()
                 .requestMatchers("/api/admin/usuarios", "/api/admin/usuarios/**").hasRole("ADMIN")
                 .requestMatchers("/api/admin/**").hasAnyRole("ADMIN", "ONG")
-                .requestMatchers(HttpMethod.GET, "/", "/api/animais", "/api/animais/*", "/api/opcoes", "/api/captcha").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/animais", "/api/animais/*", "/api/opcoes", "/api/captcha").permitAll()
                 .anyRequest().denyAll())
             .addFilterBefore(rateLimit, UsernamePasswordAuthenticationFilter.class)
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
