@@ -21,7 +21,11 @@ server:
   forward-headers-strategy: native
 
 app:
-  upload-dir: ${UPLOAD_DIR:./uploads}
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME}
+    api-key: ${CLOUDINARY_API_KEY}
+    api-secret: ${CLOUDINARY_API_SECRET}
+    pasta: ifpets
   cors-origin: ${CORS_ORIGIN:http://localhost:5173}
   demo-data: ${DEMO_DATA:false}
   jwt:

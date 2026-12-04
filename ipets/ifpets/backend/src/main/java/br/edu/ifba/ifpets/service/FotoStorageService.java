@@ -2,6 +2,8 @@ package br.edu.ifba.ifpets.service;
 
 import br.edu.ifba.ifpets.util.ImagemInvalidaException;
 import br.edu.ifba.ifpets.util.ProcessadorImagem;
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -10,14 +12,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.UUID;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
- * Grava no disco (em Docker, num volume). Trocar por S3/Cloudinary depois, sem mudar quem chama.
- * Nada do que o usuário envia é guardado como veio: a foto é decodificada, reduzida e regravada como
- * JPEG novo (ver {@link ProcessadorImagem}), e o nome do arquivo é sempre gerado pelo servidor.
+ * Guarda as fotos no Cloudinary. A foto continua sendo decodificada, reduzida e regravada como JPEG
+ * novo (ver {@link ProcessadorImagem}) antes de subir; o nome (public_id) é gerado pelo Cloudinary.
+ * No banco fica a URL https completa.
  */
 @Service
 public class FotoStorageService {
@@ -25,11 +27,23 @@ public class FotoStorageService {
     /** Foto já limpa, pronta para gravar, com seu hash visual. */
     public record FotoPronta(byte[] jpeg, long hashVisual) {}
 
-    private final Path pasta;
+    private static final String PREFIXO = "https://res.cloudinary.com/";
+    // https://res.cloudinary.com/<nuvem>/image/upload/v123/pasta/arquivo.jpg  ->  pasta/arquivo
+    private static final Pattern PUBLIC_ID = Pattern.compile("/upload/(?:v\\d+/)?(.+)\\.[A-Za-z0-9]+$");
 
-    public FotoStorageService(@Value("${app.upload-dir}") String dir) throws IOException {
-        this.pasta = Path.of(dir).toAbsolutePath().normalize();
-        Files.createDirectories(pasta);
+    private final Cloudinary cloudinary;
+    private final String pasta;
+
+    public FotoStorageService(@Value("${app.cloudinary.cloud-name}") String cloudName,
+                              @Value("${app.cloudinary.api-key}") String apiKey,
+                              @Value("${app.cloudinary.api-secret}") String apiSecret,
+                              @Value("${app.cloudinary.pasta:ifpets}") String pasta) {
+        this.cloudinary = new Cloudinary(ObjectUtils.asMap(
+                "cloud_name", cloudName,
+                "api_key", apiKey,
+                "api_secret", apiSecret,
+                "secure", true));
+        this.pasta = pasta;
     }
 
     /** Valida pelo conteúdo e processa. Lança 400 com mensagem amigável se não for uma foto aceitável. */
@@ -47,30 +61,31 @@ public class FotoStorageService {
         }
     }
 
-    /** Nome gerado pelo servidor (UUID): nunca usamos o nome enviado pelo cliente. */
+    /** Sobe o JPEG e devolve a URL https da imagem. */
     public String gravar(byte[] jpeg) {
-        String nome = UUID.randomUUID() + ".jpg";
         try {
-            Files.write(pasta.resolve(nome), jpeg);
+            Map<?, ?> r = cloudinary.uploader().upload(jpeg, ObjectUtils.asMap(
+                    "folder", pasta,
+                    "resource_type", "image"));
+            return (String) r.get("secure_url");
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
-        return "/uploads/" + nome;
     }
 
-    /** Apaga uma foto gravada por este serviço (desfaz cadastro que falhou, ou exclusão de animal). */
+    /** Apaga uma foto que este serviço enviou. Fotos de demonstração e URLs antigas (/uploads/...) são ignoradas. */
     public void remover(String url) {
-        if (url == null || !url.startsWith("/uploads/")) {
-            return;   // fotos de demonstração (/demo/...) não são daqui
+        if (url == null || !url.startsWith(PREFIXO)) {
+            return;
         }
-        Path alvo = pasta.resolve(url.substring("/uploads/".length())).normalize();
-        if (!alvo.startsWith(pasta)) {
-            return;   // proteção contra caminhos fora da pasta de uploads
+        Matcher m = PUBLIC_ID.matcher(url);
+        if (!m.find()) {
+            return;
         }
         try {
-            Files.deleteIfExists(alvo);
-        } catch (IOException ignorado) {
-            // melhor esforço: arquivo órfão não afeta o funcionamento
+            cloudinary.uploader().destroy(m.group(1), ObjectUtils.asMap("resource_type", "image"));
+        } catch (Exception ignorado) {
+            // melhor esforço: imagem órfã não afeta o funcionamento
         }
     }
 }
