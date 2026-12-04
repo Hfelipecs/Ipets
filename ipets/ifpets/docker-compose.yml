@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: ./backend
+    container_name: ifpets-backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_URL: ${DB_URL}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:-troque-esta-chave-de-teste-com-mais-de-32-caracteres}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@ifpets.local}
+      ADMIN_SENHA: ${ADMIN_SENHA:-admin123}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8081}
+      DEMO_DATA: ${DEMO_DATA:-true}
+    volumes:
+      - ifpets-uploads:/data/uploads
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_CONTATO_EMAIL: ${VITE_CONTATO_EMAIL:-contato@ifpets.exemplo}
+        VITE_CONTATO_WHATSAPP: ${VITE_CONTATO_WHATSAPP:-5577900000000}
+        VITE_CONTATO_WHATSAPP_TEXTO: ${VITE_CONTATO_WHATSAPP_TEXTO:-(77) 90000-0000}
+    container_name: ifpets-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+
+volumes:
+  ifpets-uploads:

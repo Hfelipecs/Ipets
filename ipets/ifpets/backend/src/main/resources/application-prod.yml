@@ -1,0 +1,25 @@
+# Perfil de produção: sem valores padrão. Se uma variável faltar, a aplicação não sobe.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+app:
+  cors-origin: ${CORS_ORIGIN}
+  demo-data: false
+  jwt:
+    secret: ${JWT_SECRET}
+  admin:
+    email: ${ADMIN_EMAIL}
+    senha: ${ADMIN_SENHA}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native

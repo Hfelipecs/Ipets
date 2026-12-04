@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ilustração de cachorro: Thor">
+  <rect width="400" height="300" fill="#dfe6ea"/>
+  <ellipse cx="200" cy="292" rx="150" ry="26" fill="#1f3f20" opacity=".12"/>
+  <ellipse cx="118" cy="132" rx="34" ry="62" fill="#2c1d14" transform="rotate(14 118 132)"/>
+  <ellipse cx="282" cy="132" rx="34" ry="62" fill="#2c1d14" transform="rotate(-14 282 132)"/>
+  <circle cx="200" cy="150" r="104" fill="#4a3426"/>
+  
+  <ellipse cx="200" cy="188" rx="72" ry="62" fill="#c7a27a"/>
+  <circle cx="165" cy="130" r="11" fill="#3b2616"/><circle cx="235" cy="130" r="11" fill="#3b2616"/>
+  <circle cx="168" cy="126" r="3.5" fill="#fff"/><circle cx="238" cy="126" r="3.5" fill="#fff"/>
+  <ellipse cx="200" cy="168" rx="17" ry="12" fill="#3b2616"/>
+  <path d="M200 180 V196 M200 196 Q184 212 168 202 M200 196 Q216 212 232 202" stroke="#3b2616" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M184 206 Q200 232 216 206 Z" fill="#c9575a"/>
+</svg>

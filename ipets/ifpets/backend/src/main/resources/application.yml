@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: ifpets
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://ep-icy-bar-bbaun996-pooler.c-15.us-east-1.aws.neon.tech/neondb?&sslmode=require&channelBinding=require}
+  jpa:
+    hibernate:
+      ddl-auto: none        # o schema é controlado pelo Flyway
+    open-in-view: false
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 16MB     # 3 fotos de até 5 MB + dados
+  jackson:
+    time-zone: America/Bahia
+
+server:
+  # Atrás do nginx (Docker), usa o X-Forwarded-For para descobrir o IP real do visitante.
+  forward-headers-strategy: native
+
+app:
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  cors-origin: ${CORS_ORIGIN:http://localhost:5173}
+  demo-data: ${DEMO_DATA:false}
+  jwt:
+    secret: ${JWT_SECRET:troque-esta-chave-em-producao-com-pelo-menos-32-caracteres}
+    expiration-ms: 28800000   # 8 horas
+  admin:
+    email: ${ADMIN_EMAIL:admin@ifpets.local}
+    senha: ${ADMIN_SENHA:admin123}
+    nome: Administrador
+  # Cadastro público de animais: teto global (todos os visitantes somados) para o caso de enxurrada.
+  limites:
+    cadastros-por-hora: 30
+  # Pergunta de segurança: envio mais rápido que isso (em segundos) é tratado como robô.
+  captcha:
+    idade-minima-seg: 4
+  # Limites por IP (janela deslizante). Em redes compartilhadas (Wi-Fi do evento) todos
+  # os visitantes têm o mesmo IP, por isso os limites de adoção são folgados.
+  rate-limit:
+    adocoes-max: 20
+    adocoes-janela-seg: 600
+    suporte-max: 5
+    suporte-janela-seg: 600
+    login-max: 10
+    login-janela-seg: 300
+    animais-max: 10              # cadastros de animal por IP
+    animais-janela-seg: 600
+    captcha-max: 60              # perguntas de segurança pedidas por IP
+    captcha-janela-seg: 600
+  # Retenção de dados pessoais (LGPD). Use 0 para desligar a limpeza de um item.
+  retencao:
+    recusadas-dias: 90
+    aprovadas-dias: 365
+    mensagens-dias: 180

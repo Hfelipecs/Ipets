@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Ilustração de gato: Pipoca">
+  <rect width="400" height="300" fill="#f6e6c8"/>
+  <ellipse cx="200" cy="292" rx="150" ry="26" fill="#1f3f20" opacity=".12"/>
+  <polygon points="108,150 120,52 188,100" fill="#f7f2e7"/><polygon points="292,150 280,52 212,100" fill="#f7f2e7"/>
+  <polygon points="127,118 129,76 165,102" fill="#f0c3c3"/><polygon points="273,118 271,76 235,102" fill="#f0c3c3"/>
+  <ellipse cx="200" cy="160" rx="100" ry="88" fill="#f7f2e7"/>
+  
+  <ellipse cx="164" cy="146" rx="14" ry="17" fill="#e3d36a"/><ellipse cx="236" cy="146" rx="14" ry="17" fill="#e3d36a"/>
+  <ellipse cx="164" cy="146" rx="5" ry="14" fill="#3b2616"/><ellipse cx="236" cy="146" rx="5" ry="14" fill="#3b2616"/>
+  <polygon points="190,174 210,174 200,186" fill="#d98a8a"/>
+  <path d="M200 186 V196 M200 196 Q186 208 172 198 M200 196 Q214 208 228 198" stroke="#3b2616" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M150 182 L96 172 M150 192 L96 196 M250 182 L304 172 M250 192 L304 196" stroke="#3b2616" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+</svg>

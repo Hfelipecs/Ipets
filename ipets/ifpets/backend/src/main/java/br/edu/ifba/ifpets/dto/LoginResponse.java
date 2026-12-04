@@ -1,0 +1,3 @@
+package br.edu.ifba.ifpets.dto;
+
+public record LoginResponse(String token, String nome, String papel) {}
