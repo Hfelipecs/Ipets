@@ -7,7 +7,7 @@ services:
       DB_URL: ${DB_URL}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
-      JWT_SECRET: ${JWT_SECRET:-troque-esta-chave-de-teste-com-mais-de-32-caracteres}
+      JWT_SECRET: ${JWT_SECRET:-dbab2a910472eca4d0a3d2adedade9f5}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@ifpets.local}
       ADMIN_SENHA: ${ADMIN_SENHA:-admin123}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8081}
